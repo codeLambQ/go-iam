@@ -6,7 +6,7 @@ package cmd
 import (
 	"errors"
 	"fmt"
-	"go-iam/server/internal/configs"
+	"go-iam/server/internal/initialize"
 	"go-iam/server/internal/static"
 	"os"
 	"sync"
@@ -38,16 +38,8 @@ var serverCmd = &cobra.Command{
 		}
 		return nil
 	},
-	Run: func(cmd *cobra.Command, args []string) {
-		for i := 0; i < 3; i++ {
-			wg.Add(1)
-			go func() {
-				defer wg.Done()
-				fmt.Printf("port: %d\r\n", configs.GetConfig().Server.Port)
-			}()
-		}
-		wg.Wait()
-		fmt.Println("server called")
+	RunE: func(cmd *cobra.Command, args []string) error {
+		return initialize.StartServer()
 	},
 }
 

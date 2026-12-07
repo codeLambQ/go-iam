@@ -13,6 +13,7 @@ var lock sync.Mutex
 
 type config struct {
 	Server Server `yaml:"server"`
+	Logger Logger `yaml:"logger"`
 }
 
 // GetConfig 获取配置信息

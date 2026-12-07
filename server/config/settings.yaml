@@ -1,2 +1,6 @@
 server:
   port: 9000
+logger:
+  level: debug
+  path: ./data/temp/log
+  filename: iam.log
