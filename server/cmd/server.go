@@ -7,13 +7,15 @@ import (
 	"errors"
 	"fmt"
 	"go-iam/server/internal/configs"
+	"go-iam/server/internal/static"
 	"os"
+	"sync"
 
 	"github.com/spf13/cobra"
-	"go.yaml.in/yaml/v3"
 )
 
 var configPath *string
+var wg sync.WaitGroup
 
 // serverCmd represents the server command
 var serverCmd = &cobra.Command{
@@ -30,21 +32,21 @@ var serverCmd = &cobra.Command{
 			}
 		}
 		fmt.Printf("configPath: %s\r\n", *configPath)
-		// 读取配置文件
-		bytes, err := os.ReadFile(*configPath)
-		if err != nil {
-			return err
+		// 将配置文件地址设置到环境变量
+		if err := os.Setenv(static.CfgPath, *configPath); err != nil {
+			return errors.New("添加配置文件路径到环境变量失败")
 		}
-		// 对文件内容进行反序列化
-		var cfg configs.Config
-		err = yaml.Unmarshal(bytes, &cfg)
-		if err != nil {
-			return errors.New("配置文件反序列化失败")
-		}
-		fmt.Printf("port: %d\r\n", cfg.Server.Port)
 		return nil
 	},
 	Run: func(cmd *cobra.Command, args []string) {
+		for i := 0; i < 3; i++ {
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				fmt.Printf("port: %d\r\n", configs.GetConfig().Server.Port)
+			}()
+		}
+		wg.Wait()
 		fmt.Println("server called")
 	},
 }
