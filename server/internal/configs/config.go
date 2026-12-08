@@ -12,8 +12,9 @@ var cfg *config
 var lock sync.Mutex
 
 type config struct {
-	Server Server `yaml:"server"`
-	Logger Logger `yaml:"logger"`
+	Server   Server   `yaml:"server"`
+	Logger   Logger   `yaml:"logger"`
+	Database database `yaml:"database"`
 }
 
 // GetConfig 获取配置信息

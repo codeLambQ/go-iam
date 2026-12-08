@@ -4,3 +4,12 @@ logger:
   level: debug
   path: ./data/temp/log
   filename: iam.log
+database:
+  hosts: 127.0.0.1
+  port: 3306
+  driver: mysql
+  dbname: go-iam
+  username: root
+  password: Psbc@0726
+
+
