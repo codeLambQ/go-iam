@@ -1,8 +1,11 @@
 package initialize
 
 import (
+	"context"
 	"fmt"
 	"go-iam/server/internal/configs"
+	clogger "go-iam/server/internal/custom/c_logger"
+	"go-iam/server/internal/static"
 	"os"
 	"path"
 	"path/filepath"
@@ -55,6 +58,11 @@ func StartServer() error {
 	)
 	logger := zap.New(core, zap.AddCaller())
 	logger.Info("日志记录开始.....")
+	ctx := context.WithValue(context.Background(), static.CtxTraceID, "init-logger")
+	clogger.SetLogger(logger)
+	selLog := clogger.GetLogger(ctx)
+
+	selLog.InfoZap("全局 logger")
 	// 导入 grom
 	// 导入 gin
 	return nil

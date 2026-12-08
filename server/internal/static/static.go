@@ -1,3 +1,7 @@
 package static
 
 const CfgPath = "configPath"
+
+const CtxLoggerKey = "loggerKey"
+const CtxTraceID = "traceID"
+const CtxKeyLevel = "level"
