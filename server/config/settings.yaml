@@ -1,5 +1,6 @@
 server:
   port: 9000
+  env: debug
 logger:
   level: debug
   path: ./data/temp/log

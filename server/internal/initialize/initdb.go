@@ -3,10 +3,13 @@ package initialize
 import (
 	"go-iam/server/internal/configs"
 	cgorm "go-iam/server/internal/custom/c_gorm"
+	clogger "go-iam/server/internal/custom/c_logger"
+	"go-iam/server/internal/static"
 	"time"
 
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
+	"gorm.io/gorm/logger"
 )
 
 func initDB() error {
@@ -15,7 +18,20 @@ func initDB() error {
 	if err != nil {
 		return err
 	}
-	db, err := gorm.Open(mysql.Open(dsn), &gorm.Config{})
+	env := configs.GetConfig().Server.Env
+	var LogLevel logger.LogLevel
+	if env == static.EnvDebug {
+		LogLevel = logger.Info
+	} else {
+		LogLevel = logger.Error
+	}
+	db, err := gorm.Open(mysql.Open(dsn), &gorm.Config{
+		Logger: clogger.NewGormLogger(logger.Config{
+			SlowThreshold: time.Second,
+			LogLevel:      LogLevel,
+			Colorful:      env == static.EnvDebug,
+		}),
+	})
 
 	if err != nil {
 		return err
