@@ -18,6 +18,9 @@ func StartServer() error {
 		return err
 	}
 	// 导入 gin
+	if err := initGin(); err != nil {
+		return err
+	}
 	return nil
 }
 
