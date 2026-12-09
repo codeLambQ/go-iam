@@ -1,7 +1,8 @@
 package router
 
 import (
-	"net/http"
+	"go-iam/server/internal/base"
+	"go-iam/server/internal/custom/c_result"
 
 	"github.com/gin-gonic/gin"
 )
@@ -19,9 +20,6 @@ type sysUser struct{}
 
 func (sysUser) pong(ctx *gin.Context) {
 
-	ctx.JSON(http.StatusOK, gin.H{
-		"code": 200,
-		"msg":  "user pong",
-	})
+	c_result.Result(ctx, base.ResultSuccessMsg("user pong"))
 
 }

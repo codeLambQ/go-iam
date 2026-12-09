@@ -1,7 +1,8 @@
 package router
 
 import (
-	"net/http"
+	"go-iam/server/internal/base"
+	"go-iam/server/internal/custom/c_result"
 
 	"github.com/gin-gonic/gin"
 )
@@ -19,10 +20,5 @@ type sysRole struct {
 }
 
 func (sysRole) pong(ctx *gin.Context) {
-
-	ctx.JSON(http.StatusOK, gin.H{
-		"code": 200,
-		"msg":  "role pong",
-	})
-
+	c_result.Result(ctx, base.ResultSuccessMsg("role pong"))
 }
