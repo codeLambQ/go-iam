@@ -2,9 +2,9 @@ package initialize
 
 import (
 	"fmt"
+	"go-iam/server/biz/router"
 	"go-iam/server/biz/router/middleware"
 	"go-iam/server/internal/configs"
-	"net/http"
 
 	"github.com/gin-gonic/gin"
 )
@@ -15,13 +15,9 @@ func initGin() error {
 	engine := gin.New()
 	engine.Use(middleware.GinLogger)
 	engine.Use(middleware.GinRecovery())
+	rg := engine.Group("/api")
+	router.InitRouter(rg)
 
-	engine.GET("/ping", func(ctx *gin.Context) {
-		ctx.JSON(http.StatusOK, gin.H{
-			"code": 200,
-			"msg":  "pong",
-		})
-	})
 	port := server.Port
 	engine.Run(fmt.Sprintf(":%d", port))
 	return nil
